@@ -1,0 +1,15 @@
+
+<svg width="230" height="52" viewBox="0 0 230 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g>
+    <!-- Plant Icon -->
+    <path d="M20 45V30C15 25 10 15 20 10C30 15 25 25 20 30V45Z" fill="#A8E6A1"/>
+    <path d="M20 30C25 25 35 15 45 20C40 30 30 35 20 30Z" fill="#A8E6A1"/>
+  </g>
+  <!-- Text -->
+  <text x="70" y="25" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#A8E6A1">
+    Get Your
+  </text>
+  <text x="70" y="45" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#A8E6A1">
+    Plant
+  </text>
+</svg>

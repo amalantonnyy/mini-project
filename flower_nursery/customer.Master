@@ -1,0 +1,247 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="customer.master.cs" Inherits="flower_nursery.customer" %>
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+   <meta charset="UTF-8">
+  <title>Online Plant Nursery</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+    
+    :root {
+      --primary-color: #2e7d32;
+      --primary-light: #4caf50;
+      --primary-dark: #1b5e20;
+      --accent-color: #8bc34a;
+      --text-light: #c8e6c9;
+      --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f0f9f0;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav {
+      background-color: var(--primary-color);
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+      box-shadow: var(--shadow);
+      position: relative;
+      z-index: 1000;
+    }
+
+    .logo-container {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+      transition: all 0.3s ease;
+    }
+
+    .logo-container:hover {
+      transform: translateX(5px);
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tagline {
+      font-size: 14px;
+      font-style: italic;
+      color: var(--text-light);
+      opacity: 0.8;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 15px;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li {
+      position: relative;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+
+    nav ul li a:hover {
+      background-color: var(--primary-light);
+      transform: translateY(-2px);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    nav ul li a i {
+      font-size: 18px;
+    }
+
+    /* Dropdown styling */
+    nav ul li ul {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background-color: var(--primary-dark);
+      padding: 8px 0;
+      min-width: 220px;
+      box-shadow: var(--shadow);
+      z-index: 1000;
+      border-radius: 8px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.3s ease;
+      pointer-events: none;
+    }
+
+    nav ul li:hover ul {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: all;
+    }
+
+    nav ul li ul li a {
+      padding: 10px 20px;
+      border-radius: 0;
+      transition: all 0.2s ease;
+    }
+
+    nav ul li ul li a:hover {
+      background-color: var(--primary-light);
+      padding-left: 25px;
+    }
+
+    /* Animation for menu items */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    nav ul li {
+      animation: fadeIn 0.5s ease forwards;
+      opacity: 0;
+    }
+
+    nav ul li:nth-child(1) { animation-delay: 0.1s; }
+    nav ul li:nth-child(2) { animation-delay: 0.2s; }
+    nav ul li:nth-child(3) { animation-delay: 0.3s; }
+    nav ul li:nth-child(4) { animation-delay: 0.4s; }
+    nav ul li:nth-child(5) { animation-delay: 0.5s; }
+    nav ul li:nth-child(6) { animation-delay: 0.6s; }
+    nav ul li:nth-child(7) { animation-delay: 0.7s; }
+
+    /* Pulse animation for cart */
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    .cart-icon {
+      position: relative;
+    }
+
+    .cart-icon::after {
+      content: '';
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      width: 8px;
+      height: 8px;
+      background-color: var(--accent-color);
+      border-radius: 50%;
+      box-shadow: 0 0 5px var(--accent-color);
+      animation: pulse 2s infinite;
+    }
+
+    /* Login button special style */
+    .login-btn {
+      background-color: var(--accent-color);
+      color: var(--primary-dark) !important;
+      font-weight: 600 !important;
+    }
+
+    .login-btn:hover {
+      background-color: #9ccc65 !important;
+    }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+
+     <nav>
+    <div class="logo-container">
+      <div class="logo"><i class="fas fa-leaf"></i> Get Your Plant</div>
+      <div class="tagline">&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp   Bring nature home</div>
+    </div>
+         <asp:PlaceHolder ID="phcustomer" runat="server" Visible="false">
+    <ul>
+      <li><a href="Home.aspx"><i class="fas fa-home"></i> Home</a></li>
+       <li><a href="myprofile.aspx"><i class="fas fa-user"></i> My Profile</a></li>
+
+      <li>
+        <a href="categoryview.aspx"><i class="fas fa-layer-group"></i> Categories</a>
+       
+      </li>
+     
+      <li><a href="mybooking.aspx"><i class="fas fa-clipboard-list"></i> My Orders</a></li>
+      <li><a href="viewcart.aspx" class="cart-icon"><i class="fas fa-shopping-cart"></i> Cart</a></li>
+        <li> <a href="feedback.aspx" class="feedback-icon"><i class="fas fa-comments"></i> Feedback  </a></li>
+
+      <li>
+        <a href="#"><i class="fas fa-chart-bar"></i> Reports</a>
+        <ul>
+          <li><a href="datereport.aspx"><i class="fas fa-book"></i> Booking Report</a></li>
+          <li><a href="bookcancelreport.aspx"><i class="fas fa-times-circle"></i> Cancellation Report</a></li>
+             <li><a href="paymentrep.aspx"><i class="fas fa-credit-card"></i> Payment Report</a></li>
+         
+        </ul>
+      </li>
+      <li><a href="Logout.aspx" class="login-btn"><i class="fas fa-sign-in-alt"></i> Logout</a></li>
+    </ul>
+    </asp:PlaceHolder>
+    <asp:PlaceHolder ID="phpublic" runat="server" Visible="false">
+     <ul>
+      <li><a href="Home.aspx"><i class="fas fa-home"></i> Home</a></li>
+      <li>
+        <a href="categoryview.aspx"><i class="fas fa-layer-group"></i> Categories</a>
+       
+      </li>
+         <li><a href="login.aspx" class="login-btn"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+         <li><a href="registration.aspx" class="login-btn"><i class="fas fa-sign-in-alt"></i> Registration</a></li>
+         </ul>
+    </asp:PlaceHolder>
+  </nav>
+<body>
+    <form id="form1" runat="server">
+    <div>
+        <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+        
+        </asp:ContentPlaceHolder>
+    </div>
+    </form>
+</body>
+</html>
